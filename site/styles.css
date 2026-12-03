@@ -104,10 +104,19 @@ button[disabled] { opacity: 0.6; cursor: wait; }
 .to { font: 500 2rem/1.2 var(--hand); color: var(--ink); }
 .to small { display: block; font: 400 0.85rem var(--sans); color: var(--ink-soft); }
 
-.card {
+/* The slot clips the card at the line where it enters the envelope, so it
+   rises out of the envelope instead of sliding up from underneath it. */
+.slot {
   position: absolute; z-index: 0;
-  left: 50%; bottom: 52%;
-  width: min(88%, 370px);
+  left: -30px; right: -30px; bottom: 52%;
+  height: 420px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.card {
+  position: absolute;
+  left: 50%; bottom: 0;
+  width: min(calc((100% - 60px) * 0.88), 370px);
   transform: translateX(-50%) rotate(-2.5deg);
   background: var(--card);
   border-radius: 4px;
@@ -126,7 +135,7 @@ button[disabled] { opacity: 0.6; cursor: wait; }
 @media (prefers-reduced-motion: no-preference) {
   .card { animation: rise 1.1s cubic-bezier(.2, .8, .25, 1) 0.35s both; }
   @keyframes rise {
-    from { transform: translateX(-50%) translateY(62%) rotate(0deg); }
+    from { transform: translateX(-50%) translateY(105%) rotate(0deg); }
     to   { transform: translateX(-50%) translateY(0) rotate(-2.5deg); }
   }
 }

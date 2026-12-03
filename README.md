@@ -5,7 +5,11 @@ Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): share
 ## Layout
 
 ```
-site/index.html          the page (inline CSS and JS)
+site/index.html          landing page
+site/privacy.html        privacy page, with a removal request form
+site/styles.css          shared styles, including the self-hosted fonts
+site/forms.js            signup and request form handling (Formspree)
+site/fonts/              Young Serif, Figtree, Caveat (woff2, latin subset)
 site/favicon.svg         favicon
 site/apple-touch-icon.png iPhone home screen icon
 site/og.png              link preview image (1200x630)
@@ -19,11 +23,11 @@ Every push to `main` that changes `site/` deploys it. You can also run it by han
 
 One-time setup: Settings > Pages > Source: GitHub Actions.
 
-Signups go to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`, set in both forms in `site/index.html`). Form IDs aren't secret; they're visible in any page that uses them.
+Signups go to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`, set in the forms in `site/index.html` and `site/privacy.html`). Form IDs aren't secret; they're visible in any page that uses them.
 
 The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.
 
 ## Brand
 
 - Colors: butter `#F5E6A3`, navy `#1D2B4F`, red `#D2463C`, rule blue `#A9C8E8`, white.
-- Type: Young Serif (headings, wordmark), Figtree (body), Caveat (handwritten notes only). Loaded from Google Fonts.
+- Type: Young Serif (headings, wordmark), Figtree (body), Caveat (handwritten notes only). Self-hosted in `site/fonts/` (from Fontsource, SIL Open Font License), so no third-party font requests.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy: Recipe Sender</title>
+<meta name="description" content="What the Recipe Sender website collects, who handles it, and how to have your email removed.">
+<meta name="theme-color" content="#F5E6A3">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="brand" href="./" aria-label="Recipe Sender home">
+    <img src="brand/mark.svg" alt="" width="34" height="34">
+    Recipe Sender
+  </a>
+  <a class="top-link" href="./#join">Get early access</a>
+</header>
+
+<main class="wrap doc">
+  <h1>Privacy</h1>
+  <p class="updated">Last updated December 3, 2026</p>
+
+  <p>This page covers the Recipe Sender website and its early access list. Recipe Sender is still being tested, so this site does one thing with your information: it lets you sign up to hear when you can try it. When the app opens to more people, this page will be updated to cover it.</p>
+
+  <h2>What we collect</h2>
+  <ul>
+    <li>Your email address, when you sign up.</li>
+    <li>Your answer to "Who do you usually send recipes to?", if you choose one.</li>
+    <li>Which signup form you used (top or bottom of the page).</li>
+  </ul>
+  <p>This site doesn't set cookies, doesn't use analytics, and has no ads or tracking scripts. Fonts and images are served from this site, not from outside services.</p>
+
+  <h2>How we use it</h2>
+  <ul>
+    <li>To email you when you can try Recipe Sender, and with updates about early access.</li>
+    <li>To understand who's interested, using the optional question.</li>
+  </ul>
+  <p>We don't sell or rent your information, and we don't share it with anyone except the services below or when the law requires it. Signing up doesn't add you to a newsletter.</p>
+
+  <h2>Services that handle your information</h2>
+  <ul>
+    <li><strong>Formspree</strong> receives and stores signup form submissions for us. See the <a href="https://formspree.io/legal/privacy-policy">Formspree privacy policy</a>.</li>
+    <li><strong>GitHub Pages</strong> hosts this site. Like most hosts, GitHub logs visitors' IP addresses for security. See the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub privacy statement</a>.</li>
+  </ul>
+
+  <h2>How long we keep it</h2>
+  <p>We keep your email until you ask us to remove it, or until we no longer need it for early access. If Recipe Sender doesn't move forward, we delete the list.</p>
+
+  <h2>Your choices</h2>
+  <p>You can ask us to remove your email, or to tell you what we have about you, at any time. Reply to any email from Recipe Sender, or use this form.</p>
+
+  <form class="signup" action="https://formspree.io/f/xpprarqo" method="POST" novalidate
+        data-done-title="Request received."
+        data-done-text="We'll take care of it and confirm by email.">
+    <div>
+      <label class="visible" for="req-email">Email address you signed up with</label>
+      <input id="req-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+    </div>
+    <div>
+      <label class="visible" for="req-type">What do you want us to do?</label>
+      <select id="req-type" name="privacy_request">
+        <option>Remove my email</option>
+        <option>Tell me what you have about me</option>
+      </select>
+    </div>
+    <input type="hidden" name="source" value="privacy">
+    <input type="hidden" name="_subject" value="Recipe Sender: privacy request">
+    <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    <button type="submit">Send request</button>
+    <p class="status" role="status" aria-live="polite"></p>
+  </form>
+
+  <h2>Children</h2>
+  <p>This site isn't meant for children under 13, and we don't knowingly collect their information. If you think a child has signed up, use the form above and we'll remove it.</p>
+
+  <h2>Changes</h2>
+  <p>If this page changes, the date at the top will change too. If a change affects how we use information you've already given us, we'll email you first.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Recipe Sender. All rights reserved.</span>
+    <span class="legal"><a href="privacy.html">Privacy</a><span>Recipes stay credited to the sites they come from.</span></span>
+  </div>
+</footer>
+
+<script src="forms.js"></script>
+</body>
+</html>

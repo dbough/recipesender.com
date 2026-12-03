@@ -25,6 +25,8 @@ One-time setup: Settings > Pages > Source: GitHub Actions.
 
 Signups go to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`, set in the forms in `site/index.html` and `site/privacy.html`). Form IDs aren't secret; they're visible in any page that uses them.
 
+Analytics: Google Tag Manager container `GTM-K6KKNWPK` is in the `<head>` (plus the noscript iframe after `<body>`) of both `site/index.html` and `site/privacy.html`. Google Analytics is set up inside that container in Tag Manager, not in this repo. The privacy page describes it; update that page if you add other tags to the container.
+
 The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.
 
 ## Brand

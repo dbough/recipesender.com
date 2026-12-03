@@ -100,26 +100,86 @@
   <section class="band" aria-labelledby="diff">
     <div class="wrap">
       <h2 class="section" id="diff">What the other person sees</h2>
-      <p class="section-lede">Sending a link means they open a page built for ads. Sending a card means they can cook.</p>
+      <p class="section-lede">Same recipe, two ways to send it.</p>
       <div class="compare">
-        <div class="without">
-          <h3>When you text a link</h3>
-          <ul>
-            <li>Pop-ups and autoplay videos before the first ingredient</li>
-            <li>Ten paragraphs to scroll past</li>
-            <li>A Pinterest login wall, if it was a pin</li>
-            <li>Lost in the group chat by next week</li>
-          </ul>
-        </div>
-        <div class="with">
-          <h3>When you use Recipe Sender</h3>
-          <ul>
-            <li>Ingredients and steps at the top of the email</li>
-            <li>Your note, so they know why you sent it</li>
-            <li>The pin followed to the real recipe</li>
-            <li>Easy to find again: search their email for "Recipe"</li>
-          </ul>
-        </div>
+        <figure class="side">
+          <figcaption>
+            <h3>When you text a link</h3>
+            <p>They get the page built for ads: banners, a pop-up, a long story, and the recipe somewhere far below.</p>
+          </figcaption>
+          <div class="phone" aria-hidden="true">
+            <div class="screen blog">
+              <div class="b-nav"><span class="b-burger"></span><span class="b-logo">the blog</span><span class="b-search"></span></div>
+              <div class="b-ad">Ad</div>
+              <p class="b-title">The BEST Italian Sliders You'll Ever Make (Game Day Favorite!)</p>
+              <div class="b-meta"><span></span><span></span></div>
+              <div class="b-jump">Jump to recipe</div>
+              <div class="b-lines"><i></i><i></i><i></i><i></i><i class="short"></i></div>
+              <div class="b-photo"></div>
+              <div class="b-lines"><i></i><i></i><i></i><i class="short"></i></div>
+              <div class="b-ad tall">Ad</div>
+              <div class="b-lines"><i></i><i></i><i></i><i></i><i></i><i class="short"></i></div>
+              <div class="b-popup">
+                <span class="b-x">&times;</span>
+                <p class="b-pop-h">Wait! Don't go yet</p>
+                <p class="b-pop-t">Get our free slider e-book</p>
+                <span class="b-pop-field"></span>
+                <span class="b-pop-btn">Send it to me</span>
+              </div>
+              <div class="b-sticky">Ad</div>
+            </div>
+          </div>
+        </figure>
+
+        <figure class="side">
+          <figcaption>
+            <h3>When you use Recipe Sender</h3>
+            <p>They get an email with your note, the ingredients and the steps, and a link back to the original site.</p>
+          </figcaption>
+          <div class="phone" aria-hidden="true">
+            <div class="screen mail">
+              <div class="m-head">
+                <p class="m-subj">Recipe: Italian Sliders</p>
+                <p class="m-from"><b>Recipe Sender</b> to Mom</p>
+              </div>
+              <p class="m-note">Made these for game night. Everybody wanted seconds!</p>
+              <svg class="m-photo" viewBox="0 0 260 120" role="presentation">
+                <rect width="260" height="120" fill="#C9CED6"/>
+                <rect x="10" y="18" width="240" height="96" rx="8" fill="#8E96A3"/>
+                <g id="slider">
+                  <rect x="22" y="78" width="66" height="22" rx="4" fill="#E8C27A"/>
+                  <rect x="20" y="70" width="70" height="9" rx="3" fill="#F2D35C"/>
+                  <rect x="20" y="62" width="70" height="9" rx="3" fill="#C9534A"/>
+                  <rect x="20" y="55" width="70" height="8" rx="3" fill="#E58B86"/>
+                  <path d="M18 56 q6 -7 12 0 t12 0 t12 0 t12 0 t12 0 t12 0" fill="#7DB35A"/>
+                  <path d="M20 52 q0 -26 35 -26 t35 26 z" fill="#D9963F"/>
+                  <path d="M28 44 q27 -20 54 0" fill="none" stroke="#EDB868" stroke-width="5" stroke-linecap="round"/>
+                  <circle cx="44" cy="36" r="1.8" fill="#4E8A3A"/><circle cx="60" cy="33" r="1.8" fill="#4E8A3A"/><circle cx="72" cy="39" r="1.8" fill="#4E8A3A"/>
+                </g>
+                <use href="#slider" x="75"/>
+                <use href="#slider" x="150"/>
+              </svg>
+              <p class="m-title">Italian Sliders</p>
+              <p class="m-by">From a food blog</p>
+              <div class="m-times"><span><small>PREP</small>10 min</span><span><small>COOK</small>20 min</span><span><small>MAKES</small>12</span></div>
+              <p class="m-h">Ingredients</p>
+              <ul class="m-list">
+                <li>12 slider rolls</li>
+                <li>8 oz sliced ham</li>
+                <li>4 oz sliced provolone</li>
+                <li>3 oz salami and pepperoni</li>
+                <li>2 tbsp melted butter</li>
+                <li>Shredded lettuce, tomato, pepperoncini</li>
+              </ul>
+              <p class="m-h">Instructions</p>
+              <ol class="m-steps">
+                <li>Heat the oven to 350&deg;F.</li>
+                <li>Split the rolls and layer the cheese and meats.</li>
+                <li>Brush the tops with butter and bake 15 to 20 minutes.</li>
+              </ol>
+            </div>
+          </div>
+        </figure>
       </div>
     </div>
   </section>

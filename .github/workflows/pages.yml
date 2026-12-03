@@ -1,0 +1,62 @@
+# Deploys the landing page in site/ to GitHub Pages.
+# One-time setup: Settings > Pages > Source: GitHub Actions,
+# and Settings > Secrets and variables > Actions > Variables: FORMSPREE_FORM_ID.
+name: Deploy landing page
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Fill in Formspree form ID and site URL
+        env:
+          FORM_ID: ${{ vars.FORMSPREE_FORM_ID }}
+          SITE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          if [ -z "$FORM_ID" ]; then
+            echo "::error::Add a repository variable named FORMSPREE_FORM_ID (Settings > Secrets and variables > Actions > Variables). It's the part after /f/ in your Formspree endpoint."
+            exit 1
+          fi
+          case "$FORM_ID" in
+            *[!A-Za-z0-9]*) echo "::error::FORMSPREE_FORM_ID should be letters and numbers only, like xyzabcde."; exit 1 ;;
+          esac
+          sed -i "s|__FORMSPREE_FORM_ID__|$FORM_ID|g; s|__SITE_URL__|${SITE_URL%/}|g" site/index.html
+          if grep -q "__FORMSPREE_FORM_ID__\|__SITE_URL__" site/index.html; then
+            echo "::error::A placeholder was left in site/index.html."
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -26,16 +26,16 @@ body {
 }
 a { color: var(--ink); text-underline-offset: 3px; }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 3px; border-radius: 4px; }
-.wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding-inline: 24px; }
 
 /* Header */
-.top { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+.top { display: flex; align-items: center; justify-content: space-between; padding-block: 22px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 1.25rem/1 var(--serif); text-decoration: none; }
 .brand img { width: 34px; height: 34px; }
 .top-link { font-weight: 500; font-size: 0.95rem; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding: 40px 0 88px; }
+.hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-block: 40px 88px; }
 h1 {
   font: 400 clamp(2.6rem, 6vw, 4.4rem)/1.04 var(--serif);
   letter-spacing: -0.015em;
@@ -176,23 +176,31 @@ footer { border-top: 2px solid var(--ink); padding: 26px 0 40px; font-size: 0.92
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
 @media (max-width: 860px) {
-  .hero { grid-template-columns: 1fr; gap: 24px; padding: 32px 0 64px; }
+  .hero { grid-template-columns: 1fr; gap: 32px; padding-block: 28px 56px; }
   .envelope { margin-top: 250px; }
   .steps, .compare, .details, .join-grid { grid-template-columns: 1fr; gap: 32px; }
   section.band { padding: 60px 0; }
 }
 @media (max-width: 480px) {
-  .wrap { padding: 0 18px; }
+  .wrap { padding-inline: 18px; }
+  .top { padding-block: 18px; }
   .field-row { flex-direction: column; }
   .lede { font-size: 1.1rem; }
   .card { padding: 16px 16px 14px; }
   .card .note { margin: 0 -16px 12px; padding: 0 16px 8px; }
   .postmark { display: none; }
+  /* Smaller scene on phones: ingredients only, narrower envelope */
+  .envelope { width: min(100%, 320px); margin-top: 160px; }
+  .card .steps-h, .card ol, .card .src { display: none; }
+  .card h2 { font-size: 1.3rem; }
+  .card .note { font-size: 1.4rem; }
+  .stamp { width: 50px; height: 58px; font-size: 1.35rem; }
+  .to { font-size: 1.75rem; }
 }
 
 /* Footer and privacy page */
 footer .legal { display: flex; gap: 20px; flex-wrap: wrap; }
-.doc { max-width: 680px; padding: 32px 0 88px; }
+.doc { max-width: 680px; padding-block: 32px 88px; }
 .doc h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); max-width: none; margin-bottom: 10px; }
 .doc .updated { color: var(--ink-soft); margin: 0 0 36px; }
 .doc h2 { font: 400 1.5rem/1.2 var(--serif); margin: 40px 0 10px; }

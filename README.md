@@ -17,14 +17,11 @@ site/brand/              logo files: logo.svg, mark.svg, -dark versions, PNGs
 
 Every push to `main` that changes `site/` deploys it. You can also run it by hand: Actions > Deploy landing page > Run workflow.
 
-One-time setup:
+One-time setup: Settings > Pages > Source: GitHub Actions.
 
-1. Create a form at formspree.io. Copy the ID from the endpoint (`https://formspree.io/f/<ID>`).
-2. Settings > Secrets and variables > Actions > Variables > New repository variable. Name `FORMSPREE_FORM_ID`, value the ID.
-3. Settings > Pages > Source: GitHub Actions.
-4. Run the workflow.
+Signups go to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`, set in both forms in `site/index.html`). Form IDs aren't secret; they're visible in any page that uses them.
 
-The workflow fills in the form ID and the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps `__FORMSPREE_FORM_ID__` and `__SITE_URL__` placeholders in the repo. Opened locally, the form says it isn't connected yet.
+The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.
 
 ## Brand
 

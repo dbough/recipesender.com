@@ -211,7 +211,7 @@
       <h1>Send the recipe, not the whole page.</h1>
       <p class="lede">Found something good on Pinterest or a food blog? Share the link from your phone. Recipe Sender emails a clean recipe card to whoever you pick, with a note from you. No ads, no pop-ups, no scrolling past someone's vacation story.</p>
 
-      <form class="signup" data-source="hero" action="https://formspree.io/f/__FORMSPREE_FORM_ID__" method="POST" novalidate>
+      <form class="signup" data-source="hero" action="https://formspree.io/f/xpprarqo" method="POST" novalidate>
         <label class="hidden" for="hero-email">Email address</label>
         <div class="field-row">
           <input id="hero-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
@@ -320,7 +320,7 @@
         <h2 class="section" id="join-h">Want to try it?</h2>
         <p class="section-lede">I'm testing Recipe Sender with a small group first. Leave your email and I'll send you a way to try it when it's ready.</p>
       </div>
-      <form class="signup" data-source="footer" action="https://formspree.io/f/__FORMSPREE_FORM_ID__" method="POST" novalidate>
+      <form class="signup" data-source="footer" action="https://formspree.io/f/xpprarqo" method="POST" novalidate>
         <div>
           <label class="visible" for="join-email">Email address</label>
           <input id="join-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
@@ -373,10 +373,6 @@
       if (!EMAIL_RE.test(email.value.trim())) {
         say("Enter an email address like you@example.com.", true);
         email.focus();
-        return;
-      }
-      if (form.action.indexOf("__FORMSPREE") !== -1) {
-        say("The signup form isn't connected yet. Set FORMSPREE_FORM_ID and redeploy.", true);
         return;
       }
       button.disabled = true;

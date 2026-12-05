@@ -7,6 +7,7 @@ Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): paste
 ```
 site/index.html          landing page
 site/privacy.html        privacy page, with a removal request form
+site/terms.html          terms of use, plain language
 site/styles.css          shared styles, including the self-hosted fonts
 site/forms.js            signup and request form handling (Formspree)
 site/fonts/              Young Serif, Figtree, Caveat (woff2, latin subset)

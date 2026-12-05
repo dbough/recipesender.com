@@ -1,6 +1,6 @@
 # recipesender.com
 
-Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): share a recipe link from your phone, and a clean recipe card gets emailed to whoever you pick. The page collects early access signups through Formspree.
+Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): paste a recipe link, and a clean recipe card gets emailed to whoever you pick. The page collects early access signups through Formspree.
 
 ## Layout
 

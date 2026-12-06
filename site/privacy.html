@@ -67,7 +67,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>Only you can see your contacts and history. We don't email the people in them on our own, share them, or use them for anything except showing them to you. You can rename or remove anyone, remove a send from your history, or clear your history in the app at any time.</p>
   <p><strong>Send records.</strong> Separately, for each send we keep a short record without any addresses: who sent it, when, how many people it went to, and which recipe website it came from. We use these for the daily limit and to count how Recipe Sender is used.</p>
   <p><strong>On your device.</strong> If you use the app with an access code instead of signing in, it saves that code and the people you've sent to recently in your browser, so you don't have to retype them. They stay on your device and aren't sent to us except when you send a recipe.</p>
-  <p><strong>The daily limit.</strong> To prevent misuse, each person can send a limited number of recipes a day. We use the send records above to count them.</p>
+  <p><strong>Daily limits.</strong> To prevent misuse, each person can send and preview a limited number of recipes a day, and each email address can get a limited number of recipes a day from everyone using Recipe Sender (sending to yourself doesn't count toward that one). We count them with the send records above, a short record of each preview (who previewed and when, no addresses), and the per-address record described below.</p>
 
   <h2>If someone sends you a recipe</h2>
   <p>Someone who uses Recipe Sender typed your email address to send you a recipe. Here's what that means for you:</p>
@@ -75,7 +75,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li>We use your address to send that email. If the sender has an account, your address is also saved in their contacts and send history so they can send to you again. Only they can see it, and we don't email you on our own or use it for anything else.</li>
     <li>The email says who sent it ("Name via Recipe Sender"), and replying goes to them, not to us.</li>
     <li>Every recipe email has a <strong>Stop these emails</strong> link, and your mail app may show its own unsubscribe button. If you use either, nobody can send you recipes through Recipe Sender again. To make that work, we keep a scrambled (hashed) form of your address on a stop list, not the address itself.</li>
-    <li>If you tap <strong>Loved getting this</strong> or <strong>I'd rather have a link</strong>, we record your answer for that email. It's stored with a random code, not your address, so we can count answers without knowing who gave them.</li>
+    <li>So nobody gets flooded with recipes, there's a limit on how many recipe emails one address can get in a day. To count them, we keep the same scrambled form of your address with the time of each recipe email, for two days, then delete it.</li>
+    <li>If you tap <strong>Loved getting this</strong> or <strong>I'd rather have a link</strong> and confirm on the page that opens, we record your answer for that email. It's stored with a random code, not your address, so we can count answers without knowing who gave them.</li>
     <li>Recipe photos in the email load from the recipe's own website, and our logo and fonts load from our app. Like any image on the web, loading them lets those sites see basic details such as your IP address.</li>
   </ul>
 
@@ -91,7 +92,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <h2>Services that handle your information</h2>
   <ul>
-    <li><strong>Cloudflare</strong> runs the app and stores its data (accounts and the waitlist, contacts and send history, send records, the stop list and feedback). Cloudflare handles every request to the app, which includes your IP address, and keeps short-term logs for security and debugging. Our own logs don't include email addresses or notes. The "verify you're human" check on this website's signup forms and the app's sign-in page is Cloudflare Turnstile. It usually runs without asking you to do anything. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
+    <li><strong>Cloudflare</strong> runs the app and stores its data (accounts and the waitlist, contacts and send history, send records, records for the daily limits, the stop list and feedback). Cloudflare handles every request to the app, which includes your IP address, and keeps short-term logs for security and debugging. Our own logs don't include email addresses or notes. The "verify you're human" check on this website's signup forms and the app's sign-in page is Cloudflare Turnstile. It usually runs without asking you to do anything. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
     <li><strong>Resend</strong> sends our emails: recipe emails, the "you're on the list" email, sign-in links and invites. To do that it receives the email, including the recipient's address and any note, and keeps delivery records for a time. See the <a href="https://resend.com/legal/privacy-policy">Resend privacy policy</a>.</li>
     <li><strong>Anthropic</strong> may receive the text of a recipe page when the page has no standard recipe information, so Claude can read the recipe from it. See the <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.</li>
     <li><strong>Formspree</strong> receives and stores the privacy request form on this page. See the <a href="https://formspree.io/legal/privacy-policy">Formspree privacy policy</a>.</li>
@@ -106,6 +107,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><strong>Sign-in links:</strong> they stop working after 30 minutes (or 7 days for the link in your "You're in" email) or once used.</li>
     <li><strong>Sessions:</strong> 30 days, or until you sign out.</li>
     <li><strong>The stop list:</strong> as long as Recipe Sender runs, so a stop request keeps working.</li>
+    <li><strong>Records for the daily limits</strong> (previews, and the scrambled address with the time of each recipe email): two days.</li>
     <li><strong>The waitlist:</strong> until you take yourself off it (with the link in your "you're on the list" email), ask us to remove you, or we let you in. If Recipe Sender doesn't move forward, we delete it.</li>
   </ul>
 

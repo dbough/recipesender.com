@@ -1,6 +1,6 @@
 # recipesender.com
 
-Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): paste a recipe link, and a clean recipe card gets emailed to whoever you pick. The page collects early access signups through Formspree.
+Landing page for [Recipe Sender](https://github.com/dbough/recipe-sender): paste a recipe link, and a clean recipe card gets emailed to whoever you pick. The page's early access forms put people straight on the app's waitlist.
 
 ## Layout
 
@@ -9,7 +9,7 @@ site/index.html          landing page
 site/privacy.html        privacy page, with a removal request form
 site/terms.html          terms of use, plain language
 site/styles.css          shared styles, including the self-hosted fonts
-site/forms.js            signup and request form handling (Formspree)
+site/forms.js            form handling: early access to the app's waitlist, privacy requests to Formspree
 site/fonts/              Young Serif, Figtree, Caveat (woff2, latin subset)
 site/favicon.svg         favicon
 site/apple-touch-icon.png iPhone home screen icon (180x180)
@@ -24,7 +24,9 @@ Every push to `main` that changes `site/` deploys it. You can also run it by han
 
 One-time setup: Settings > Pages > Source: GitHub Actions.
 
-Signups go to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`, set in the forms in `site/index.html` and `site/privacy.html`). Form IDs aren't secret; they're visible in any page that uses them.
+The two early access forms in `site/index.html` (hero and footer) post to the app at `https://app.recipesender.com/api/v1/auth/start`, which puts people on the waitlist (source `landing-hero` / `landing-footer`, plus the footer's "Who do you usually send recipes to?" answer). Dan lets them in from the app's `/admin` page. Each form has a Cloudflare Turnstile widget (site key `0x4AAAAAAGioSthh0nFg-tFH`, shown only if Cloudflare wants a click), so recipesender.com must be in that widget's allowed hostnames in the Cloudflare dashboard. The app only accepts browser posts from the sites in its `SIGNUP_ORIGINS` setting.
+
+The privacy request form in `site/privacy.html` still goes to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`). Form IDs aren't secret; they're visible in any page that uses them.
 
 Analytics: Google Tag Manager container `GTM-K6KKNWPK` is in the `<head>` (plus the noscript iframe after `<body>`) of both `site/index.html` and `site/privacy.html`. Google Analytics is set up inside that container in Tag Manager, not in this repo. The privacy page describes it; update that page if you add other tags to the container.
 

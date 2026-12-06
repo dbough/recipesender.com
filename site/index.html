@@ -43,14 +43,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <h1>Send the recipe, not the whole page.</h1>
       <p class="lede">Found a recipe worth passing along? Paste the link into Recipe Sender and it emails a clean recipe card to whoever you pick, with a note from you. No ads, no pop-ups, no scrolling past someone's vacation story.</p>
 
-      <form class="signup" data-source="hero" action="https://formspree.io/f/xpprarqo" method="POST" novalidate>
+      <form class="signup" data-source="hero" data-app action="https://app.recipesender.com/api/v1/auth/start" method="POST" novalidate>
         <label class="hidden" for="hero-email">Email address</label>
         <div class="field-row">
           <input id="hero-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
           <button type="submit">Get early access</button>
         </div>
-        <input type="hidden" name="source" value="hero">
-        <input type="hidden" name="_subject" value="Recipe Sender: new early access signup">
+        <input type="hidden" name="source" value="landing-hero">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGioSthh0nFg-tFH" data-appearance="interaction-only" data-size="flexible"></div>
         <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
         <p class="status" role="status" aria-live="polite"></p>
         <p class="fine">Recipe Sender is in early testing. Leave your email and we'll let you know when you can try it. <a href="privacy.html">Privacy</a> &middot; <a href="terms.html">Terms</a></p>
@@ -214,7 +214,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <h2 class="section" id="join-h">Want to try it?</h2>
         <p class="section-lede">Recipe Sender is being tested with a small group first. Leave your email and we'll send you a way to try it when it's ready.</p>
       </div>
-      <form class="signup" data-source="footer" action="https://formspree.io/f/xpprarqo" method="POST" novalidate>
+      <form class="signup" data-source="footer" data-app action="https://app.recipesender.com/api/v1/auth/start" method="POST" novalidate>
         <div>
           <label class="visible" for="join-email">Email address</label>
           <input id="join-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
@@ -230,8 +230,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <option>I don't really send recipes yet</option>
           </select>
         </div>
-        <input type="hidden" name="source" value="footer">
-        <input type="hidden" name="_subject" value="Recipe Sender: new early access signup">
+        <input type="hidden" name="source" value="landing-footer">
+        <div class="cf-turnstile" data-sitekey="0x4AAAAAAGioSthh0nFg-tFH" data-appearance="interaction-only" data-size="flexible"></div>
         <label class="hp" aria-hidden="true">Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
         <button type="submit">Get early access</button>
         <p class="status" role="status" aria-live="polite"></p>
@@ -247,6 +247,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 </footer>
 
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script src="forms.js"></script>
 </body>
 </html>

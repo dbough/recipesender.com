@@ -28,6 +28,8 @@ The two early access forms in `site/index.html` (hero and footer) post to the ap
 
 The privacy request form in `site/privacy.html` still goes to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`). Form IDs aren't secret; they're visible in any page that uses them.
 
+Feedback: every page's footer has a "Send feedback" link to the Recipe Sender feedback Google Form (in Dan's Google account; email required, any number of responses, email notifications on). The app links to the same form. The privacy page describes it under "If you send us feedback" and lists Google Forms under services.
+
 Analytics: Google Tag Manager container `GTM-K6KKNWPK` is in the `<head>` (plus the noscript iframe after `<body>`) of both `site/index.html` and `site/privacy.html`. Google Analytics is set up inside that container in Tag Manager, not in this repo. The privacy page describes it; update that page if you add other tags to the container.
 
 The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.

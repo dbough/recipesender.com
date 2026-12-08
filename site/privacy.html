@@ -58,16 +58,16 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </ul>
   <p>If you were invited before accounts existed, we keep the same kind of information about your invite: your email, your name if given, when you last used it, and how many recipes you sent.</p>
   <p><strong>Signing in.</strong> We email you a sign-in link. When you use it, the app sets one cookie, <code>rs_session</code>, that keeps you signed in on that device for 30 days. It's needed for the app to work, and it isn't used for tracking or ads. Sign-in links work once and expire; we store them, and your session, only in a scrambled (hashed) form.</p>
-  <p><strong>Sending a recipe.</strong> When you send a recipe, we fetch the recipe page you gave us, turn it into a recipe card, and email it to the people you chose, with your note if you wrote one. We don't keep your note after the email goes out. If a recipe page has no standard recipe information, we may send the page's text to Anthropic's Claude to read the recipe from it.</p>
+  <p><strong>Sending a recipe.</strong> When you send a recipe, we fetch the recipe page you gave us, turn it into a recipe card, and email it to the people you chose, with your note if you wrote one. We don't keep your note after the email goes out. If a recipe page has no standard recipe information, we may send the page's text to Anthropic's Claude to read the recipe from it. We keep the recipe card we made from a page for 15 minutes, so the email matches the preview you saw. It's stored by the recipe's link, not with your name or anyone's address.</p>
   <p><strong>Your contacts and send history.</strong> If you're signed in, we save the people you send recipes to in your account, so you can pick them again instead of retyping their address:</p>
   <ul>
     <li><strong>Contacts:</strong> each person's email address, a name if you give them one (like "Mom"), when you last sent to them, and how many recipes you've sent them. Up to 200 people.</li>
     <li><strong>Send history:</strong> for each recipe you send, the recipe's title, its link and website, who you sent it to, and when. We keep your most recent 500 sends.</li>
   </ul>
   <p>Only you can see your contacts and history. We don't email the people in them on our own, share them, or use them for anything except showing them to you. You can rename or remove anyone, remove a send from your history, or clear your history in the app at any time.</p>
-  <p><strong>Send records.</strong> Separately, for each send we keep a short record without any addresses: who sent it, when, how many people it went to, and which recipe website it came from. We use these for the daily limit and to count how Recipe Sender is used.</p>
+  <p><strong>Send records.</strong> Separately, for each send we keep a short record without any addresses: who sent it, when, how many people it went to, and which recipe website it came from. We use these for the daily limit and to count how Recipe Sender is used, and delete them after 13 months.</p>
   <p><strong>On your device.</strong> If you use the app with an access code instead of signing in, it saves that code and the people you've sent to recently in your browser, so you don't have to retype them. They stay on your device and aren't sent to us except when you send a recipe.</p>
-  <p><strong>Daily limits.</strong> To prevent misuse, each person can send and preview a limited number of recipes a day, and each email address can get a limited number of recipes a day from everyone using Recipe Sender (sending to yourself doesn't count toward that one). We count them with the send records above, a short record of each preview (who previewed and when, no addresses), and the per-address record described below.</p>
+  <p><strong>Daily limits.</strong> To prevent misuse, each person can send and preview a limited number of recipes a day, and each email address can get a limited number of recipes a day from everyone using Recipe Sender (sending to yourself doesn't count toward that one). Pages that need Claude to read them have their own daily limit. We count them with the send records above, a short record of each preview or Claude reading (who and when, no addresses), and the per-address record described below. To keep bots from signing up in bulk, we also limit sign-ups from one internet connection; for that we keep a scrambled (keyed hash) form of your IP address, not the address itself, for one day.</p>
 
   <h2>If someone sends you a recipe</h2>
   <p>Someone who uses Recipe Sender typed your email address to send you a recipe. Here's what that means for you:</p>
@@ -76,6 +76,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li>The email says who sent it ("Name via Recipe Sender"), and replying goes to them, not to us.</li>
     <li>Every recipe email has a <strong>Stop these emails</strong> link, and your mail app may show its own unsubscribe button. If you use either, nobody can send you recipes through Recipe Sender again. To make that work, we keep a scrambled (hashed) form of your address on a stop list, not the address itself. To start getting recipes again, email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a> (replying to a recipe email reaches the person who sent it, not us).</li>
     <li>So nobody gets flooded with recipes, there's a limit on how many recipe emails one address can get in a day. To count them, we keep the same scrambled form of your address with the time of each recipe email, for two days, then delete it.</li>
+    <li>Our email service, Resend, tells us if a recipe email to you bounced or was marked as spam. If you mark one as spam, we treat it like a stop request. For a bounce, we keep the scrambled form of your address with "bounced" and the date, for 13 months, so we can answer the sender if they ask why you didn't get it.</li>
     <li>If you click or tap <strong>Loved getting this</strong> or <strong>I'd rather have a link</strong> and confirm on the page that opens, we record your answer for that email. It's stored with a random code, not your address, so we can count answers without knowing who gave them.</li>
     <li>Recipe photos in the email load from the recipe's own website, and our logo and fonts load from our app. Like any image on the web, loading them lets those sites see basic details such as your IP address.</li>
   </ul>
@@ -96,7 +97,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2>Services that handle your information</h2>
   <ul>
     <li><strong>Cloudflare</strong> runs the app and stores its data (accounts and the waitlist, contacts and send history, send records, records for the daily limits, the stop list and feedback). Cloudflare handles every request to the app, which includes your IP address, and keeps short-term logs for security and debugging. Our own logs don't include email addresses or notes. The "verify you're human" check on this website's signup forms and the app's sign-in page is Cloudflare Turnstile. It usually runs without asking you to do anything. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare privacy policy</a>.</li>
-    <li><strong>Resend</strong> sends our emails: recipe emails, the "you're on the list" email, sign-in links and invites. To do that it receives the email, including the recipient's address and any note, and keeps delivery records for a time. See the <a href="https://resend.com/legal/privacy-policy">Resend privacy policy</a>.</li>
+    <li><strong>Resend</strong> sends our emails: recipe emails, the "you're on the list" email, sign-in links and other account emails. To do that it receives the email, including the recipient's address and any note, and keeps delivery records for a time. It also tells us when an email bounces or is marked as spam. See the <a href="https://resend.com/legal/privacy-policy">Resend privacy policy</a>.</li>
     <li><strong>Anthropic</strong> may receive the text of a recipe page when the page has no standard recipe information, so Claude can read the recipe from it. See the <a href="https://www.anthropic.com/legal/privacy">Anthropic privacy policy</a>.</li>
     <li><strong>Formspree</strong> receives and stores the privacy request form on this page. See the <a href="https://formspree.io/legal/privacy-policy">Formspree privacy policy</a>.</li>
     <li><strong>Google Forms</strong> runs the feedback form and stores what you send through it. See the <a href="https://policies.google.com/privacy">Google privacy policy</a>.</li>
@@ -106,18 +107,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <h2>How long we keep it</h2>
   <ul>
-    <li><strong>Your account and send records:</strong> until you ask us to delete your account, or until we shut Recipe Sender down.</li>
+    <li><strong>Your account:</strong> until you delete it (in the app, or by asking us), or until we shut Recipe Sender down.</li>
+    <li><strong>Send records:</strong> 13 months.</li>
     <li><strong>Contacts and send history:</strong> until you remove them, or until your account is deleted. History keeps your most recent 500 sends; older ones are dropped.</li>
-    <li><strong>Sign-in links:</strong> they stop working after 30 minutes (or 7 days for the link in your "You're in" email) or once used.</li>
-    <li><strong>Sessions:</strong> 30 days, or until you sign out.</li>
+    <li><strong>Sign-in links:</strong> they stop working after 30 minutes (or 7 days for the link in your "You're in" email) or once used, and are deleted a week after that.</li>
+    <li><strong>Sessions:</strong> 30 days, or until you sign out. Expired ones are deleted daily.</li>
     <li><strong>The stop list:</strong> as long as Recipe Sender runs, so a stop request keeps working.</li>
-    <li><strong>Records for the daily limits</strong> (previews, and the scrambled address with the time of each recipe email): two days.</li>
-    <li><strong>Feedback:</strong> until we've dealt with it and no longer need it, or until you ask us to delete it.</li>
+    <li><strong>Records for the daily limits</strong> (previews, and the scrambled address with the time of each recipe email): two days. Sign-up and Claude-reading counts: one day.</li>
+    <li><strong>Recipe cards made from a page:</strong> 15 minutes.</li>
+    <li><strong>Bounces and spam reports from Resend</strong> (scrambled address, type and date): 13 months. A spam report also puts the address on the stop list.</li>
+    <li><strong>Answers to "Loved getting this" / "I'd rather have a link":</strong> 13 months.</li>
+    <li><strong>Feedback you send through the form:</strong> until we've dealt with it and no longer need it, or until you ask us to delete it.</li>
     <li><strong>The waitlist:</strong> until you take yourself off it (with the link in your "you're on the list" email), ask us to remove you, or we let you in. If Recipe Sender doesn't move forward, we delete it.</li>
   </ul>
 
   <h2>Your choices</h2>
-  <p>You can take yourself off the waitlist with the link in your "you're on the list" email. You can remove contacts and send history yourself in the app. You can also ask us to remove you from the waitlist, delete your app account (including your contacts and history), delete feedback you sent, or tell you what we have about you, at any time. Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>, reply to a sign-in or waitlist email from us, or use this form. (Replying to a recipe email reaches the person who sent it, not us.) To stop getting recipe emails, use the <strong>Stop these emails</strong> link in any of them.</p>
+  <p>You can take yourself off the waitlist with the link in your "you're on the list" email. You can remove contacts and send history yourself in the app. When you're signed in, the <strong>Your account</strong> section of the app also lets you download your data (your account, contacts and history, as a file) and delete your account, after confirming by email. You can also ask us to remove you from the waitlist, delete your app account (including your contacts and history), delete feedback you sent, or tell you what we have about you, at any time. Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>, reply to a sign-in or waitlist email from us, or use this form. (Replying to a recipe email reaches the person who sent it, not us.) To stop getting recipe emails, use the <strong>Stop these emails</strong> link in any of them.</p>
 
   <form class="signup" action="https://formspree.io/f/xpprarqo" method="POST" novalidate
         data-done-title="Request received."

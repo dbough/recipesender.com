@@ -41,7 +41,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <h2>Getting in</h2>
   <ul>
-    <li><strong>Sign up.</strong> Use <strong>Get early access</strong> on our <a href="./">home page</a>, or go to the app and enter your email on the <strong>Sign in or join</strong> page. Add your name there if you like. It's shown to the people you send recipes to.</li>
+    <li><strong>Sign up.</strong> Use <strong>Get early access</strong> on our <a href="./">home page</a>, or go to the app and enter your email on the <strong>Sign in or join</strong> page. Add your name there if you like. It's shown to the people you send recipes to, and you can change it later under <strong>Your account</strong>.</li>
     <li><strong>The waitlist.</strong> New people go on a waitlist. You get one email, "You're on the Recipe Sender list". If you change your mind, its <strong>Take me off the list</strong> link removes you.</li>
     <li><strong>"You're in".</strong> We let people in a few at a time. When it's your turn, you get an email called "You're in: Recipe Sender is ready for you". Tap <strong>Sign in to Recipe Sender</strong>, then tap <strong>Sign in</strong> on the page that opens. That button works for 7 days and only once, and it signs you in on the device you open it on.</li>
     <li><strong>Signing in after that.</strong> Go to <a href="https://app.recipesender.com/signin">app.recipesender.com/signin</a>, enter your email and tap <strong>Continue</strong>. We email you a sign-in link. It works for 30 minutes and only once. You stay signed in on that device for 30 days. No password.</li>
@@ -60,6 +60,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p><strong>Picking and saving people.</strong> Everyone you send to is saved as a button under <strong>Send to</strong>. Tap a button to add or remove that person. Tap <strong>Name or remove people</strong> to give someone a name (like "Mom") or take them off your list. Removing someone only takes them off the list; it doesn't stop them getting recipes from you later.</p>
   <p><strong>Recent sends.</strong> Your latest sends show under <strong>Recent sends</strong>. <strong>Send again</strong> puts that link back in the box. <strong>Remove</strong> takes it off your history.</p>
 
+  <p><strong>Your account.</strong> When you're signed in, the <strong>Your account</strong> section shows the email you're signed in with and the name your recipes go out under. Type a new name and tap <strong>Save</strong> (leave it blank to use your email). <strong>Download my data</strong> saves a file with your account, contacts and send history. <strong>Delete my account</strong> asks you to tap twice, then emails you a link that works for an hour; open it and confirm, and your account, contacts and history are deleted. <strong>Sign out</strong> signs you out on that device.</p>
+
   <h2>What the other person gets</h2>
   <ul>
     <li>An email from "<em>Your name</em> via Recipe Sender" with the subject "Recipe: <em>recipe name</em>". If you signed up without a name, your email address shows instead.</li>
@@ -76,6 +78,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><strong>"... already got 3 recipes from Recipe Sender today, so nothing was sent."</strong> One email address can get 3 recipes a day from everyone using Recipe Sender. Sending to yourself doesn't count toward this. Need more? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</li>
     <li><strong>"... asked not to get recipes from Recipe Sender, so nothing was sent."</strong> That person tapped Stop these emails.</li>
     <li><strong>"That's a lot of previews for one day. Try again tomorrow."</strong> Previews have a daily limit too (200).</li>
+    <li><strong>"...you've used today's 20 AI reads."</strong> Pages without standard recipe information need AI to read them, and that's limited to 20 a day. Pages with recipe information still work.</li>
+    <li><strong>"Too many sign-ups from here. Try again in a few minutes."</strong> Lots of sign-ups came from the same internet connection. Wait 10 minutes.</li>
+    <li><strong>"Use the recipe page's normal web address..."</strong> The link isn't an ordinary web address (for example it has a number instead of a site name, or a port). Copy the link from the recipe page in your browser.</li>
+    <li><strong>"That page redirected too many times."</strong> The link kept sending us somewhere else. Open it in your browser and copy the address of the page it ends up on.</li>
     <li><strong>"Up to 5 people at a time."</strong> Send to the rest in a second send.</li>
     <li><strong>"Not a valid email: ..."</strong> Check that address for a typo.</li>
     <li><strong>"Couldn't find a recipe on that page."</strong> The page doesn't have a recipe we can read. Try the link from the recipe's own page, not a search result, video or photo.</li>
@@ -106,19 +112,19 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h3>"Couldn't read the clipboard"</h3>
   <p>Your browser didn't allow it. Click the <strong>Recipe link</strong> box and press Ctrl+V (Cmd+V on a Mac). On a phone, long-press the box and choose Paste.</p>
   <h3>The person I sent to didn't get it</h3>
-  <p>Ask them to check spam and search for "Recipe:". If they tapped Stop these emails before, or already got 3 recipes that day, the app either tells you or leaves them off the "Sent" line.</p>
+  <p>Ask them to check spam and search for "Recipe:". If they tapped Stop these emails before, or already got 3 recipes that day, the app either tells you or leaves them off the "Sent" line. Still missing? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a> with their address and we'll check whether the email bounced.</p>
   <h3>My invite link stopped working</h3>
   <p>Invite links have been replaced by email sign-in. Go to <a href="https://app.recipesender.com/signin">app.recipesender.com/signin</a> and enter the email your invite went to. If you had an invite, we've already made you an account and emailed you a "You're in" link. Can't find it? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</p>
 
   <h2 id="publishers">For recipe sites and publishers</h2>
-  <p>When someone asks Recipe Sender to send a recipe, we fetch that one page once, as <code>RecipeSender/1.0 (+https://recipesender.com/help.html)</code>, and read the recipe's structured data. We send the person a recipe card with your site's name and a link back to the original page; photos load from your site. We don't store recipes or photos, and we don't crawl.</p>
+  <p>When someone asks Recipe Sender to send a recipe, we fetch that one page once, as <code>RecipeSender/1.0 (+https://recipesender.com/help.html)</code>, and read the recipe's structured data. We send the person a recipe card with your site's name and a link back to the original page; photos load from your site. We keep the recipe card for 15 minutes, so a preview and the send that follows don't fetch your page twice. We don't store recipes or photos beyond that, and we don't crawl. We only fetch ordinary web addresses, try https first, and follow at most 5 redirects.</p>
   <p>If your site blocks that user agent, people see "That site blocked the request" and nothing is sent. Questions? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</p>
 
   <h2>Feedback, help and your data</h2>
   <ul>
     <li><strong>Feedback or ideas:</strong> use <a href="https://docs.google.com/forms/d/e/1FAIpQLSfQ9O2jWRaj3zRSVE_MxMcKRp5JFNqtMAE9lvENCw1BOgE0TQ/viewform" target="_blank" rel="noopener">Send feedback</a>, at the bottom of every page here and in the app.</li>
     <li><strong>Help:</strong> email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>, or reply to any email from us. (Replies to a recipe email go to whoever sent it, not to us.)</li>
-    <li><strong>Delete your data:</strong> use the request form on the <a href="privacy.html">Privacy</a> page, or email us. We can take you off the waitlist, delete your account with its contacts and send history, or tell you what we have about you.</li>
+    <li><strong>Download or delete your data:</strong> when you're signed in, use <strong>Download my data</strong> or <strong>Delete my account</strong> under <strong>Your account</strong> in the app. Or use the request form on the <a href="privacy.html">Privacy</a> page, or email us. We can take you off the waitlist, delete your account with its contacts and send history, or tell you what we have about you.</li>
   </ul>
 </main>
 

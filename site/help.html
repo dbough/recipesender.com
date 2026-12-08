@@ -33,7 +33,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
 <main class="wrap doc">
   <h1>Help</h1>
-  <p class="updated">Last updated December 6, 2026</p>
+  <p class="updated">Last updated December 8, 2026</p>
 
   <h2>What Recipe Sender does</h2>
   <p>You paste a link to a recipe page. We read the recipe and email it to the people you pick as a clean recipe card: the photo, ingredients and steps, with a link back to the original site. You can add a note, and it shows at the top. The people you send to don't need an account or an app.</p>
@@ -72,7 +72,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <h2>Limits and what the messages mean</h2>
   <p>These limits keep anyone from being flooded with email while we test.</p>
   <ul>
-    <li><strong>"That's the limit of 20 recipes a day. Try again tomorrow."</strong> You can send 20 times in 24 hours. Sending one recipe to several people counts once.</li>
+    <li><strong>"That's the limit of 20 recipe emails a day. Try again tomorrow."</strong> You can send 20 recipe emails in 24 hours, one per person: sending one recipe to five people uses five. If you try to send to more people than you have left, the message says how many you can still send today.</li>
     <li><strong>"... already got 3 recipes from Recipe Sender today, so nothing was sent."</strong> One email address can get 3 recipes a day from everyone using Recipe Sender. Sending to yourself doesn't count toward this. Need more? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</li>
     <li><strong>"... asked not to get recipes from Recipe Sender, so nothing was sent."</strong> That person tapped Stop these emails.</li>
     <li><strong>"That's a lot of previews for one day. Try again tomorrow."</strong> Previews have a daily limit too (200).</li>
@@ -83,6 +83,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <li><strong>"Couldn't reach that page."</strong> or <strong>"That page returned an error (...)."</strong> The site is down or the link is broken. Open it in your browser to check.</li>
     <li><strong>"That link isn't a web page."</strong> The link goes to a file or image, not a page.</li>
     <li><strong>"That page is too big to read."</strong> We can't read very large pages.</li>
+    <li><strong>"That site took too long to answer."</strong> The site didn't load within 10 seconds. Try again in a minute, or try a different link.</li>
+    <li><strong>"The email didn't go out. Try again in a few minutes."</strong> Our email service didn't take it. Nothing was sent, and it doesn't count toward your limit. If it keeps happening, email us with the "ref" code from the message.</li>
+    <li><strong>"Something went wrong on our side. (ref ...)"</strong> Something broke on our end. Try again; if it keeps happening, email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a> with the ref code so we can find what happened.</li>
     <li><strong>"(read by AI, give it a quick look)"</strong> after a preview. The page had no standard recipe information, so we read the recipe from the page text. Check it before you send.</li>
   </ul>
   <p>If you send to several people and someone is missing from the "Sent" line, that person either stopped Recipe Sender emails or already got 3 recipes today.</p>
@@ -104,8 +107,12 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p>Your browser didn't allow it. Click the <strong>Recipe link</strong> box and press Ctrl+V (Cmd+V on a Mac). On a phone, long-press the box and choose Paste.</p>
   <h3>The person I sent to didn't get it</h3>
   <p>Ask them to check spam and search for "Recipe:". If they tapped Stop these emails before, or already got 3 recipes that day, the app either tells you or leaves them off the "Sent" line.</p>
-  <h3>"That invite isn't active anymore. Ask for a new one."</h3>
-  <p>This is from our older invite links. Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a> and we'll set you up with an account.</p>
+  <h3>My invite link stopped working</h3>
+  <p>Invite links have been replaced by email sign-in. Go to <a href="https://app.recipesender.com/signin">app.recipesender.com/signin</a> and enter the email your invite went to. If you had an invite, we've already made you an account and emailed you a "You're in" link. Can't find it? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</p>
+
+  <h2 id="publishers">For recipe sites and publishers</h2>
+  <p>When someone asks Recipe Sender to send a recipe, we fetch that one page once, as <code>RecipeSender/1.0 (+https://recipesender.com/help.html)</code>, and read the recipe's structured data. We send the person a recipe card with your site's name and a link back to the original page; photos load from your site. We don't store recipes or photos, and we don't crawl.</p>
+  <p>If your site blocks that user agent, people see "That site blocked the request" and nothing is sent. Questions? Email <a href="mailto:hello@recipesender.com">hello@recipesender.com</a>.</p>
 
   <h2>Feedback, help and your data</h2>
   <ul>

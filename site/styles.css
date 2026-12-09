@@ -33,6 +33,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
 .brand { display: flex; align-items: center; gap: 10px; font: 1.25rem/1 var(--serif); text-decoration: none; }
 .brand img { width: 34px; height: 34px; }
 .top-link { font-weight: 500; font-size: 0.95rem; }
+.top-links { display: flex; gap: 22px; white-space: nowrap; }
 
 /* Hero */
 .hero { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; padding-block: 40px 88px; }
@@ -177,6 +178,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 @media (max-width: 480px) {
   .wrap { padding-inline: 18px; }
   .top { padding-block: 18px; }
+  .top-links { gap: 14px; }
+  .top-links .top-link { font-size: 0.85rem; }
+  .brand { font-size: 1.05rem; gap: 8px; white-space: nowrap; }
+  .brand img { width: 28px; height: 28px; }
   .field-row { flex-direction: column; }
   .lede { font-size: 1.1rem; }
   .card { padding: 16px 16px 14px; }
@@ -189,6 +194,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   .card .note { font-size: 1.4rem; }
   .stamp { width: 50px; height: 58px; font-size: 1.35rem; }
   .to { font-size: 1.75rem; }
+}
+@media (max-width: 360px) {
+  .top { padding-inline: 16px; }
+  .top-links { gap: 10px; }
+  .top-links .top-link { font-size: 0.78rem; }
+  .brand { font-size: 0.95rem; gap: 6px; }
+  .brand img { width: 24px; height: 24px; }
 }
 
 /* Footer and privacy page */

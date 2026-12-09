@@ -29,6 +29,8 @@ The two early access forms in `site/index.html` (hero and footer) post to the ap
 
 The privacy request form in `site/privacy.html` still goes to the Formspree form `xpprarqo` (endpoint `https://formspree.io/f/xpprarqo`). Form IDs aren't secret; they're visible in any page that uses them.
 
+Header: every page links to the app ("Sign in", https://app.recipesender.com, which sends signed-out visitors to the sign-in page) and to the early access form ("Get early access").
+
 Footer: every page links to Help, Send feedback, Privacy and Terms. Help quotes the app's button labels, messages and limits word for word, so update `site/help.html` when those change in the app.
 
 Feedback: every page's footer has a "Send feedback" link to the Recipe Sender feedback Google Form (in Dan's Google account; email required, any number of responses, email notifications on). The app links to the same form. The privacy page describes it under "If you send us feedback" and lists Google Forms under services.

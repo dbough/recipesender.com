@@ -42,7 +42,7 @@ The workflow fills in the site URL (used for the link preview image) at deploy t
 
 ## What's new
 
-`site/whats-new.html` lists changes people would notice, newest first, one dated entry per day of production deploys, in plain words (not a commit log). The app's footer links to it. Add an entry when a user-facing change goes live on app.recipesender.com. The app's version numbers (2026.12.18, 2026.12.18.2) are the deploy dates, so a day's entry covers every version from that day.
+`site/whats-new.html` lists changes people would notice, newest first, one dated entry per day of production deploys, in plain words (not a commit log). Owner and admin changes (the /admin page, stop lists, limits, deploys) stay out, or appear only as a generic line like "behind-the-scenes improvements". The app's footer links to it. Add an entry when a user-facing change goes live on app.recipesender.com. The app's version numbers (2026.12.18, 2026.12.18.2) are the deploy dates, so a day's entry covers every version from that day.
 
 ## Brand
 

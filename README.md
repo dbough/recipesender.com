@@ -40,6 +40,10 @@ Analytics: Google Tag Manager container `GTM-K6KKNWPK` is in the `<head>` (plus 
 
 The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.
 
+## Keep help.html current
+
+Dan's rule (2026-12-18): `site/help.html` must keep up with the app. Whenever a user-facing change ships in the app (a new button, step, limit or message), update the help page in the same piece of work, quote the app's labels and messages word for word, and change the "Last updated" date. Check it against the app's pages and messages before pushing. Owner and admin features stay out of it.
+
 ## What's new
 
 `site/whats-new.html` lists changes people would notice, newest first, one dated entry per day of production deploys, in plain words (not a commit log). Owner and admin changes (the /admin page, stop lists, limits, deploys) stay out, or appear only as a generic line like "behind-the-scenes improvements". The app's footer links to it. Add an entry when a user-facing change goes live on app.recipesender.com. The app's version numbers (2026.12.18, 2026.12.18.2) are the deploy dates, so a day's entry covers every version from that day.

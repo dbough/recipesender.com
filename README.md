@@ -9,6 +9,7 @@ site/index.html          landing page
 site/help.html           customer help page: getting in, sending, phones, limits and messages, common problems
 site/privacy.html        privacy page, with a removal request form
 site/terms.html          terms of use, plain language
+site/whats-new.html      What's new: user-facing changes, newest first, one entry per day
 site/styles.css          shared styles, including the self-hosted fonts
 site/forms.js            form handling: early access to the app's waitlist, privacy requests to Formspree
 site/fonts/              Young Serif, Figtree, Caveat (woff2, latin subset)
@@ -31,13 +32,17 @@ The privacy request form in `site/privacy.html` still goes to the Formspree form
 
 Header: every page links to the app ("Sign in", https://app.recipesender.com, which sends signed-out visitors to the sign-in page) and to the early access form ("Get early access").
 
-Footer: every page links to Help, Send feedback, Privacy and Terms. Help quotes the app's button labels, messages and limits word for word, so update `site/help.html` when those change in the app.
+Footer: every page links to Help, What's new, Send feedback, Privacy and Terms. Help quotes the app's button labels, messages and limits word for word, so update `site/help.html` when those change in the app.
 
 Feedback: every page's footer has a "Send feedback" link to the Recipe Sender feedback Google Form (in Dan's Google account; email required, any number of responses, email notifications on). The app links to the same form. The privacy page describes it under "If you send us feedback" and lists Google Forms under services.
 
 Analytics: Google Tag Manager container `GTM-K6KKNWPK` is in the `<head>` (plus the noscript iframe after `<body>`) of every page (`site/index.html`, `site/privacy.html`, `site/terms.html`, `site/help.html`). Google Analytics is set up inside that container in Tag Manager, not in this repo. The privacy page describes it; update that page if you add other tags to the container.
 
 The workflow fills in the site URL (used for the link preview image) at deploy time, so `site/index.html` keeps a `__SITE_URL__` placeholder in the repo.
+
+## What's new
+
+`site/whats-new.html` lists changes people would notice, newest first, one dated entry per day of production deploys, in plain words (not a commit log). The app's footer links to it. Add an entry when a user-facing change goes live on app.recipesender.com. The app's version numbers (2026.12.18, 2026.12.18.2) are the deploy dates, so a day's entry covers every version from that day.
 
 ## Brand
 
